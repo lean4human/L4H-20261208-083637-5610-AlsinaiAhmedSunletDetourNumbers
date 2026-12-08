@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 3 the cycle is K₃. Lengths below three fall outside the cycle family in the requested proposition.",
+      "clause": "sunlet-graph",
+      "conclusion": "The graph has exactly the cycle adjacencies at height zero and one core–leaf edge over each index.",
+      "definitions": "The first coordinate lies in Fin n. The second lies in Fin 2, with height zero on the cycle and height one at the corresponding leaf.",
+      "dependencies": "Mathlib SimpleGraph.cycleGraph n supplies the cycle adjacency. The two height cases and graph fields enforce symmetry and looplessness.",
+      "hypotheses": "Every cycle length is an integer n ≥ 3, represented by a natural number. Each cycle vertex has one private leaf and the cycle edges are between core vertices.",
+      "nonvacuity": "There are n distinct core vertices and n distinct leaves, and the cycle plus one pendant edge per vertex makes the graph connected.",
+      "quantifiers": "All natural n satisfying 3 ≤ n and all pairs of vertices with a cycle index and a height.",
+      "scope_and_credit": "The graph is the sunlet family named in Problem 4.3, with the corona operation defined in section 2.8 of Alsinai and Ahmed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial path is the only simple path from a vertex to itself. A leaf and its own core have a unique simple path of length one.",
+      "clause": "detour-distance",
+      "conclusion": "The defined natural-valued distance is a longest simple path's length with the stipulated value zero on the diagonal.",
+      "definitions": "Walk.IsPath gives a simple path with no repeated vertices. Walk.length counts edges. The supremum of this nonempty bounded set of natural lengths is its maximum.",
+      "dependencies": "Mathlib SimpleGraph.Walk.IsPath and Walk.length implement the native paths and lengths. For distinct indices the fixed longest-path declaration proves attainment.",
+      "hypotheses": "The size assumption makes the graph a finite connected cycle with its pendant leaves.",
+      "nonvacuity": "Connectedness supplies at least one path for each endpoint pair, and each simple path has at most 2n − 1 edges.",
+      "quantifiers": "For every pair of vertices of the same sunlet, the set ranges over every walk with those endpoints satisfying IsPath.",
+      "scope_and_credit": "The distance is that of the introduction to arXiv:2611.26653v1. The authors' Lemma 3.3 accounts for the pendant blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons satisfy the DDD condition. The empty and full sets are excluded. Strict supersets of any size matter for maximality.",
+      "clause": "ddd-and-maximality",
+      "conclusion": "The order set consists exactly of the cardinalities of inclusion-maximal detour different-distance sets.",
+      "definitions": "S.Nonempty and S ≠ Finset.univ encode the proper nonempty subset. Maximal quantifies using Finset inclusion, and card supplies each recorded order.",
+      "dependencies": "Mathlib Finset inclusion and Maximal express the authors' convention on pp. 1–2. The proof's rfl bridge identifies the entire order set with the fixed upstream one.",
+      "hypotheses": "The graph is a finite sunlet, so its vertex subsets are represented by Finsets of Fin n × Fin 2.",
+      "nonvacuity": "Each singleton extends to a maximal DDD set because the finite family of DDD supersets contains the singleton and has a member of largest size.",
+      "quantifiers": "For all w outside S and distinct u and v in S, the distances from w to u and v differ. Maximality quantifies over all DDD supersets of S.",
+      "scope_and_credit": "Definition 1.1 and the subsequent inclusion convention are due to Alsinai and Ahmed and apply to both extrema of the same family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triangle satisfies Theorem 2.14(i) with C₃ = K₃ and K₁ + K₁ = K₂. The fixed upstream extrema theorem starts at n = 4, and independent compilation checks the adapter's n = 3 branch together with the general branch.",
+      "clause": "both-attained-extrema",
+      "conclusion": "Two is the attained minimum and maximum of the single set of orders of inclusion-maximal DDD sets, so this set is exactly the singleton containing two.",
+      "definitions": "IsLeast is membership together with a universal lower bound, and IsGreatest is membership together with a universal upper bound, on the same maximalOrders n.",
+      "dependencies": "The frozen proposition imports Mathlib. The proof uses AlsinaiAhmed.Sunlet.sunlet_detour_numbers and the distinct-index path theorem in TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20, plus a kernel-checked triangle calculation.",
+      "hypotheses": "Every cycle length is an integer n ≥ 3, represented by a natural number. Each cycle vertex has one private leaf and the cycle edges are between core vertices.",
+      "nonvacuity": "Both order predicates require membership of two. In the triangle case, a core and its own leaf give a maximal DDD pair.",
+      "quantifiers": "Every cycle length n ≥ 3 is covered. The lower and upper bound conditions each quantify over all orders of inclusion-maximal DDD sets.",
+      "scope_and_credit": "The question is due to Ammar Alsinai and Hanan Ahmed. Their Theorem 2.14(i) covers n = 3. The fixed TrureTuring declaration proves both extrema for n ≥ 4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d67fb2377afdcb498eb5d949e3ab6a1afcc156c3ce751664bd905a3fdbfb0da4",
+  "repository": "lean4human/L4H-20261208-083637-5610-AlsinaiAhmedSunletDetourNumbers",
+  "reviewer_operation": "site-review-2YZLNCR6T8ooLc3jBzzHmK3Lop4riwrRKuJI0tCSsoQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Alsinai and Ahmed, arXiv:2611.26653v1, section 4, printed p. 13, Problem 4.3, asks for both detour different-distance numbers of sunlets. The registered statement gives both values as two for every cycle length n ≥ 3. The original paper asks to determine values. The frozen manuscript states the resulting exact two equalities, records attainment, and accounts for the published triangle case. Both translations and the frozen Lean proposition cover the complete sunlet clause. The remaining graph families in Problem 4.3 have different graph definitions.",
+  "source_digest": "22156b54d7b9963f1b08ea427c9ac498baed1ab13b604bbb85741547c46eecd6",
+  "target_id": "proposition"
+}
