@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\ge 3$, the sunlet $G=C_n\\circ K_1$ is formed by attaching one new leaf to each vertex of the cycle $C_n$.",
+      "id": "sunlet-graph",
+      "lean_fragment": "Adj x y := (x.1 = y.1 ∧ x.2 ≠ y.2) ∨\n    (x.2 = 0 ∧ y.2 = 0 ∧ (SimpleGraph.cycleGraph n).Adj x.1 y.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For vertices $u,v$ of $G$, let $D_G(u,v)$ be the number of edges in a longest simple $u$–$v$ path, with $D_G(u,u)=0$.",
+      "id": "detour-distance",
+      "lean_fragment": "sSup (SunletTarget.pathLengths x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A detour different-distance set (DDD set) is a nonempty proper subset $S\\subsetneq V(G)$ such that, for every $w\\in V(G)\\setminus S$, the distances $D_G(w,u)$ for $u\\in S$ are pairwise distinct. A DDD set is maximal if no DDD set properly contains it. The lower and upper numbers $\\mathrm{dd}_D(G)$ and $\\mathrm{DD}_D(G)$ are the minimum and maximum cardinalities over these same inclusion-maximal DDD sets.",
+      "id": "ddd-and-maximality",
+      "lean_fragment": "Maximal SunletTarget.IsDDD S ∧ S.card = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every $n\\ge 3$,\n$$\n\\mathrm{dd}_D(C_n\\circ K_1)=\\mathrm{DD}_D(C_n\\circ K_1)=2.\n$$\nIn particular, there is an inclusion-maximal DDD set of size two, and every inclusion-maximal DDD set has that size.",
+      "id": "both-attained-extrema",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →\n    IsLeast (SunletTarget.maximalOrders n) 2 ∧ IsGreatest (SunletTarget.maximalOrders n) 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-42cdd67351f475728a0cfd219d28013456f7dbe5",
+  "reading": {
+    "en": {
+      "contribution": "For every sunlet the two attained extrema equal two. The formal statement identifies one set of maximal orders, and the checked proof covers the triangle and every larger cycle.",
+      "credit": "The question is due to Ammar Alsinai and Hanan Ahmed. Their Theorem 2.14(i) covers n = 3. The fixed TrureTuring declaration proves both extrema for n ≥ 4.",
+      "motivation": "The two numbers record the range of orders of inclusion-maximal sets that every outside vertex distinguishes in longest-path distance.",
+      "statement": "For $n\\ge 3$, the sunlet $G=C_n\\circ K_1$ is formed by attaching one new leaf to each vertex of the cycle $C_n$. For vertices $u,v$ of $G$, let $D_G(u,v)$ be the number of edges in a longest simple $u$–$v$ path, with $D_G(u,u)=0$.\n\nA detour different-distance set (DDD set) is a nonempty proper subset $S\\subsetneq V(G)$ such that, for every $w\\in V(G)\\setminus S$, the distances $D_G(w,u)$ for $u\\in S$ are pairwise distinct. A DDD set is maximal if no DDD set properly contains it. The lower and upper numbers $\\mathrm{dd}_D(G)$ and $\\mathrm{DD}_D(G)$ are the minimum and maximum cardinalities over these same inclusion-maximal DDD sets.\n\nShow that for every $n\\ge 3$,\n$$\n\\mathrm{dd}_D(C_n\\circ K_1)=\\mathrm{DD}_D(C_n\\circ K_1)=2.\n$$\nIn particular, there is an inclusion-maximal DDD set of size two, and every inclusion-maximal DDD set has that size.",
+      "title": "The Lower and Upper Detour Different-Distance Numbers of Sunlet Graphs (Alsinai and Ahmed, Problem 4.3)"
+    },
+    "zh": {
+      "contribution": "题面刻画同一族极大绕行异距集的两个可达极值。经检查的解答证明，对环长至少为三的每个太阳图，这两个值均为二。",
+      "credit": "Ammar Alsinai 与 Hanan Ahmed 在问题 4.3 提出此问，原文定理 2.14(i) 涵盖三角太阳图。TrureTuring 固定提交的极值定理涵盖环长至少为四的太阳图。",
+      "motivation": "上下绕行异距数描述了按包含关系极大的绕行异距集的基数范围。",
+      "statement": "对 $n\\ge 3$，太阳图 $G=C_n\\circ K_1$ 由环 $C_n$ 的每个顶点各接一个新叶顶点得到。顶点 $u,v$ 的绕行距离 $D_G(u,v)$ 是连接两者的最长简单路径的边数，且 $D_G(u,u)=0$。\n\n若非空真子集 $S\\subsetneq V(G)$ 满足对每个 $w\\in V(G)\\setminus S$，$w$ 到 $S$ 中各顶点 $u$ 的绕行距离 $D_G(w,u)$ 两两不同，则称 $S$ 为绕行异距集（DDD 集）。若没有 DDD 集严格包含 $S$，则称 $S$ 按包含关系极大。下绕行异距数 $\\mathrm{dd}_D(G)$ 和上绕行异距数 $\\mathrm{DD}_D(G)$ 分别是同一族极大 DDD 集基数的最小值和最大值。\n\n证明对每个 $n\\ge 3$，\n$$\n\\mathrm{dd}_D(C_n\\circ K_1)=\\mathrm{DD}_D(C_n\\circ K_1)=2.\n$$\n具体而言，存在基数为二的极大 DDD 集，且每个极大 DDD 集的基数均为二。",
+      "title": "太阳图的下、上绕行异距数（Alsinai 与 Ahmed，问题 4.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-083637-5610-AlsinaiAhmedSunletDetourNumbers",
+  "review_scope": {
+    "boundary_cases": "The triangle satisfies Theorem 2.14(i) with C₃ = K₃ and K₁ + K₁ = K₂. The fixed upstream extrema theorem starts at n = 4, and independent compilation checks the adapter's n = 3 branch together with the general branch.",
+    "correspondence": {
+      "conclusion": "Two is the attained minimum and maximum of the single set of orders of inclusion-maximal DDD sets, so this set is exactly the singleton containing two.",
+      "correspondence": "The corona adjacency, simple-path edge lengths, outside-vertex injectivity and global inclusion maximality follow the manuscript. The two order predicates encode exact numerical values with attainment.",
+      "definitions": "The sunlet is the finite connected simple graph Cₙ ∘ K₁. Detour distance counts edges in a longest simple path and is zero on the diagonal. Definition 1.1 and pp. 1–2 give a nonempty proper DDD subset and maximality by arbitrary strict inclusion.",
+      "hypotheses": "Every cycle length is an integer n ≥ 3, represented by a natural number. Each cycle vertex has one private leaf and the cycle edges are between core vertices.",
+      "reviewer": "site-review-2YZLNCR6T8ooLc3jBzzHmK3Lop4riwrRKuJI0tCSsoQ",
+      "scope": "The registered proposition covers the sunlet clause of Problem 4.3, including both extrema and all n ≥ 3. The paper's other graph families and questions are separate.",
+      "source_statement": "Alsinai and Ahmed, arXiv:2611.26653v1, section 4, printed p. 13, Problem 4.3, asks for both detour different-distance numbers of sunlets. The registered statement gives both values as two for every cycle length n ≥ 3."
+    },
+    "dependencies": "The frozen proposition imports Mathlib. The proof uses AlsinaiAhmed.Sunlet.sunlet_detour_numbers and the distinct-index path theorem in TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20, plus a kernel-checked triangle calculation.",
+    "domains": "Natural cycle lengths n ≥ 3, vertices Fin n × Fin 2, finite subsets of that graph and natural path lengths and set cardinalities.",
+    "nonvacuity": "A sunlet has 2n vertices. Between any vertices the simple-path length set is nonempty and bounded. Singletons are DDD and extend to maximal DDD sets by finiteness, and the target itself requires size two to occur.",
+    "preparer": "site-publication-42cdd67351f475728a0cfd219d28013456f7dbe5",
+    "reviewer": "site-review-2YZLNCR6T8ooLc3jBzzHmK3Lop4riwrRKuJI0tCSsoQ",
+    "source_sha256": "22156b54d7b9963f1b08ea427c9ac498baed1ab13b604bbb85741547c46eecd6",
+    "target_digest": "4e7c0f164357a0e0ccbae89583870d8c5a0edaf4ebee745cf94c5900aad8fb6c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ammar Alsinai",
+      "Hanan Ahmed"
+    ],
+    "locator": "§4, p. 13, Problem 4.3, both numbers for sunlets. Definition 1.1 and the maximality convention, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Alsinai and Ahmed give both values for n = 3 in Theorem 2.14(i), p. 9. The TrureTuring project proves both values for every n ≥ 4 at the linked fixed commit and verifies the longest simple path formula for distinct cycle indices for every n ≥ 3.",
+    "revision": "42cdd67351f475728a0cfd219d28013456f7dbe5",
+    "sha256": "22156b54d7b9963f1b08ea427c9ac498baed1ab13b604bbb85741547c46eecd6"
+  },
+  "source_digest": "22156b54d7b9963f1b08ea427c9ac498baed1ab13b604bbb85741547c46eecd6",
+  "sources": {
+    "README.md": {
+      "sha256": "22156b54d7b9963f1b08ea427c9ac498baed1ab13b604bbb85741547c46eecd6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev SunletTarget.Vertex (n : ℕ) := Fin n × Fin 2\n\n/-- Height zero lies on the cycle. Height one is its pendant neighbor. -/\ndef SunletTarget.graph (n : ℕ) : SimpleGraph (SunletTarget.Vertex n) where\n  Adj x y := (x.1 = y.1 ∧ x.2 ≠ y.2) ∨\n    (x.2 = 0 ∧ y.2 = 0 ∧ (SimpleGraph.cycleGraph n).Adj x.1 y.1)\n  symm.symm := by\n    rintro x y (⟨hi, hh⟩ | ⟨hx, hy, h⟩)\n    · exact Or.inl ⟨hi.symm, hh.symm⟩\n    · exact Or.inr ⟨hy, hx, h.symm⟩\n  loopless.irrefl := by simp\n\n/-- The edge lengths of simple paths, including the length-zero path on the diagonal. -/\ndef SunletTarget.pathLengths {n : ℕ} (x y : SunletTarget.Vertex n) : Set ℕ :=\n  {k | ∃ p : (SunletTarget.graph n).Walk x y, p.IsPath ∧ p.length = k}\n\nnoncomputable def SunletTarget.detourDistance {n : ℕ} (x y : SunletTarget.Vertex n) : ℕ :=\n  sSup (SunletTarget.pathLengths x y)\n\n/-- Definition 1.1, with nonempty proper vertex sets and detour distances. -/\ndef SunletTarget.IsDDD {n : ℕ} (S : Finset (SunletTarget.Vertex n)) : Prop :=\n  S.Nonempty ∧ S ≠ Finset.univ ∧\n    ∀ w ∉ S, ∀ u ∈ S, ∀ v ∈ S, u ≠ v →\n      SunletTarget.detourDistance w u ≠ SunletTarget.detourDistance w v\n\n/-- Orders of DDD sets maximal under inclusion among all DDD sets. -/\ndef SunletTarget.maximalOrders (n : ℕ) : Set ℕ :=\n  {k | ∃ S : Finset (SunletTarget.Vertex n), Maximal SunletTarget.IsDDD S ∧ S.card = k}\n\n/-- Both extrema are attained and equal to two for every sunlet. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    IsLeast (SunletTarget.maximalOrders n) 2 ∧ IsGreatest (SunletTarget.maximalOrders n) 2\n",
+    "state": "preparing",
+    "target_digest": "4e7c0f164357a0e0ccbae89583870d8c5a0edaf4ebee745cf94c5900aad8fb6c"
+  },
+  "target_id": "proposition"
+}
