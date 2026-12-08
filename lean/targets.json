@@ -24,6 +24,30 @@
           "value": "两个极值都与环长无关。该结果确定了这一图族中每个按包含关系极大的绕行异距集的基数。"
         }
       },
+      "review": {
+        "boundary_cases": "The triangle satisfies Theorem 2.14(i) with C₃ = K₃ and K₁ + K₁ = K₂. The fixed upstream extrema theorem starts at n = 4, and independent compilation checks the adapter's n = 3 branch together with the general branch.",
+        "correspondence": {
+          "conclusion": "Two is the attained minimum and maximum of the single set of orders of inclusion-maximal DDD sets, so this set is exactly the singleton containing two.",
+          "correspondence": "The corona adjacency, simple-path edge lengths, outside-vertex injectivity and global inclusion maximality follow the manuscript. The two order predicates encode exact numerical values with attainment.",
+          "definitions": "The sunlet is the finite connected simple graph Cₙ ∘ K₁. Detour distance counts edges in a longest simple path and is zero on the diagonal. Definition 1.1 and pp. 1–2 give a nonempty proper DDD subset and maximality by arbitrary strict inclusion.",
+          "hypotheses": "Every cycle length is an integer n ≥ 3, represented by a natural number. Each cycle vertex has one private leaf and the cycle edges are between core vertices.",
+          "reviewer": "site-review-2YZLNCR6T8ooLc3jBzzHmK3Lop4riwrRKuJI0tCSsoQ",
+          "scope": "The registered proposition covers the sunlet clause of Problem 4.3, including both extrema and all n ≥ 3. The paper's other graph families and questions are separate.",
+          "source_statement": "Alsinai and Ahmed, arXiv:2611.26653v1, section 4, printed p. 13, Problem 4.3, asks for both detour different-distance numbers of sunlets. The registered statement gives both values as two for every cycle length n ≥ 3."
+        },
+        "dependencies": "The frozen proposition imports Mathlib. The proof uses AlsinaiAhmed.Sunlet.sunlet_detour_numbers and the distinct-index path theorem in TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20, plus a kernel-checked triangle calculation.",
+        "domains": "Natural cycle lengths n ≥ 3, vertices Fin n × Fin 2, finite subsets of that graph and natural path lengths and set cardinalities.",
+        "evidence": {
+          "audit_sha256": "25d4175bb254b90a322440c30b444316da790b22cf855d8e53f8af8818659711",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d67fb2377afdcb498eb5d949e3ab6a1afcc156c3ce751664bd905a3fdbfb0da4"
+        },
+        "nonvacuity": "A sunlet has 2n vertices. Between any vertices the simple-path length set is nonempty and bounded. Singletons are DDD and extend to maximal DDD sets by finiteness, and the target itself requires size two to occur.",
+        "preparer": "site-publication-42cdd67351f475728a0cfd219d28013456f7dbe5",
+        "reviewer": "site-review-2YZLNCR6T8ooLc3jBzzHmK3Lop4riwrRKuJI0tCSsoQ",
+        "source_sha256": "22156b54d7b9963f1b08ea427c9ac498baed1ab13b604bbb85741547c46eecd6",
+        "target_digest": "4e7c0f164357a0e0ccbae89583870d8c5a0edaf4ebee745cf94c5900aad8fb6c"
+      },
       "source": {
         "authors": [
           "Ammar Alsinai",
@@ -35,7 +59,7 @@
         "revision": "42cdd67351f475728a0cfd219d28013456f7dbe5",
         "sha256": "22156b54d7b9963f1b08ea427c9ac498baed1ab13b604bbb85741547c46eecd6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e7c0f164357a0e0ccbae89583870d8c5a0edaf4ebee745cf94c5900aad8fb6c"
     }
   }
